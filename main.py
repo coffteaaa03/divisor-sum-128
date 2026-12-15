@@ -56,7 +56,7 @@ def sigma(x):
 def main():
     i = os.getenv("MAKEFUN_INPUT_DIR", "/input")
     o = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
-    name = os.listdir(i)[0]
+    name, = os.listdir(i)
     data = open(f"{i}/{name}").read().split()
     out = "\n".join(str(sigma(int(v))) for v in data[1:]) + "\n"
     open(f"{o}/{name[:-3]}.out", "w").write(out)
