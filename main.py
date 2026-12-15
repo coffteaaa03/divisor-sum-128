@@ -42,7 +42,7 @@ def sigma(x):
             f.append(d)
         if x == 1:
             break
-    stack = [x] if x > 1 else []
+    stack = [x] * (x > 1)
     while stack:
         n = stack.pop()
         if prime(n):
